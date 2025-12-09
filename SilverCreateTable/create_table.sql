@@ -41,14 +41,47 @@ CREATE TABLE silver.crm_cust_info (
 --2.     crm_prd_info
 
 CREATE TABLE silver.crm_prd_info (
-    prd_id       INT,
-    prd_key      VARCHAR(50),
-    prd_nm       VARCHAR(50),
-    prd_cost     INT,
-    prd_line     VARCHAR(50),
-    prd_start_dt TIMESTAMP,
-    prd_end_dt   TIMESTAMP
+    prd_id          INT,
+    cat_id          VARCHAR(50),
+    prd_key         VARCHAR (50),
+    prd_nm          VARCHAR(50),
+    prd_cost        INT,
+    prd_line        VARCHAR(50),
+    prd_start_dt    TIMESTAMP,
+    prd_end_dt      TIMESTAMP,
+    dwh_create_date DATETIME2 DEFAULT GETDATE()
 );
+
+
+            /* ================================================================
+            RECREATING SILVER PRODUCT INFO TABLE
+
+            First, we drop the old version of the table so we can create
+            the updated structure with the correct data types and audit column.
+           
+            CREATING NEW SILVER PRODUCT INFO TABLE
+
+            This silver product info table below will store the cleaned and standardized product data.
+            It includes:
+                • Correct data types and transfrom colums
+                • A proper date range (start and end dates)
+                • A timestamp column that records when the record was created
+            ================================================================ */
+
+    DROP TABLE IF EXISTS silver.crm_prd_info;
+    CREATE TABLE silver.crm_prd_info (
+    prd_id          INT,
+    cat_id          VARCHAR(50),
+    prd_key         VARCHAR(50),
+    prd_nm          VARCHAR(50),
+    prd_cost        NUMERIC(10,2),
+    prd_line        VARCHAR(50),
+    prd_start_dt    DATE,
+    prd_end_dt      DATE,
+    dwh_create_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+
 
 
 --3.     crm_sales_details
