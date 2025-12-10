@@ -68,18 +68,18 @@ CREATE TABLE silver.crm_prd_info (
                 • A timestamp column that records when the record was created
             ================================================================ */
 
-    DROP TABLE IF EXISTS silver.crm_prd_info;
-    CREATE TABLE silver.crm_prd_info (
-    prd_id          INT,
-    cat_id          VARCHAR(50),
-    prd_key         VARCHAR(50),
-    prd_nm          VARCHAR(50),
-    prd_cost        NUMERIC(10,2),
-    prd_line        VARCHAR(50),
-    prd_start_dt    DATE,
-    prd_end_dt      DATE,
-    dwh_create_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    );
+                DROP TABLE IF EXISTS silver.crm_prd_info;
+                CREATE TABLE silver.crm_prd_info (
+                prd_id          INT,
+                cat_id          VARCHAR(50),
+                prd_key         VARCHAR(50),
+                prd_nm          VARCHAR(50),
+                prd_cost        NUMERIC(10,2),
+                prd_line        VARCHAR(50),
+                prd_start_dt    DATE,
+                prd_end_dt      DATE,
+                dwh_create_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
 
 
 
@@ -96,6 +96,37 @@ CREATE TABLE silver.crm_sales_details (
     sls_sales    INT,
     sls_quantity INT,
     sls_price    INT
+);
+
+
+
+            /* ================================================================
+            RECREATING SILVER PRODUCT INFO TABLE
+
+            First, we drop the old version of the table so we can create
+            the updated structure with the correct data types and audit column.
+           
+            CREATING NEW SILVER PRODUCT INFO TABLE
+
+            This silver product info table below will store the cleaned and standardized product data.
+            It includes:
+                • Correct data types and transfrom colums
+                • A proper date range (start and end dates)
+                • A timestamp column that records when the record was created
+            ================================================================ */
+
+             DROP TABLE IF EXISTS silver.crm_sales_details;
+            CREATE TABLE silver.crm_sales_details (
+            sls_ord_num  VARCHAR(50),
+            sls_prd_key  VARCHAR(50),
+            sls_cust_id  INT,
+            sls_order_dt DATE,
+            sls_ship_dt  DATE,
+            sls_due_dt   DATE,
+            sls_sales    INT,
+            sls_quantity INT,
+            sls_price    INT,
+            dwh_create_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 
